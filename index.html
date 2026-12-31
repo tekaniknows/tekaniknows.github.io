@@ -4,90 +4,617 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekani Fortune Hlongwane | Software Engineering &amp; Applied AI</title>
-<meta name="description" content="Portfolio of Tekani Fortune Hlongwane: full-stack software engineering and applied AI.">
+<meta name="description" content="Portfolio of Tekani Fortune Hlongwane: full-stack software engineering, event-driven systems and applied AI.">
+
 <style>
-  :root { --bg:#000; --card:#161616; --text:#f4f4f7; --muted:#b9b9c4; --accent:#fff; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif; }
-  .wrap { max-width:1040px; margin:auto; padding:0 20px; }
-  a { color:var(--text); }
-  nav a { text-decoration:none; }
-  h2 { font-size:32px; margin:72px 0 20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px; }
-  .card { background:var(--card); border-radius:22px; padding:26px; }
-  .card h3 { margin:0 0 8px; }
-  .tag { color:#bbb; font-size:14px; margin:0 0 6px; }
-  ul { padding-left:20px; color:var(--muted); }
-  .chips span { display:inline-block; border:1px solid #555766; border-radius:99px; padding:2px 12px; margin:0 6px 6px 0; font-size:14px; }
-  .btn { display:inline-block; margin:6px 6px 0 0; padding:12px 24px; border-radius:12px; background:var(--accent); color:#111; font-weight:700; text-decoration:none; }
-  .btn.alt { background:none; color:var(--text); border:1px solid #888; }
-  footer { margin-top:72px; padding:28px 0; color:var(--muted); border-top:1px solid #333; }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  .hero { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; background:#000; }
-  .intro { background:#d8d8d8; color:#0a0a0a; clip-path:polygon(0 0,100% 0,84% 100%,0 100%); padding:40px 12% 56px; display:flex; flex-direction:column; justify-content:space-between; gap:40px; margin-right:-8%; position:relative; z-index:1; }
-  .logo { font-size:40px; font-weight:900; font-style:italic; letter-spacing:-3px; }
-  .hi { font-size:30px; font-weight:700; margin:0; }
-  h1 { font-size:clamp(42px,6vw,84px); line-height:1.02; margin:14px 0; }
-  .role { font-size:21px; font-weight:700; color:#666; margin:0; }
-  .icons { display:flex; gap:20px; }
-  .icons a { width:58px; height:58px; display:grid; place-items:center; background:#d2d2d2; color:#000; font-size:24px; font-weight:900; text-decoration:none; box-shadow:0 3px 8px #0004; }
-  .side { display:flex; flex-direction:column; justify-content:space-between; align-items:center; min-width:0; }
-  nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:36px; width:100%; padding:40px 48px; font-weight:700; }
-  .pill { background:#fff; color:#000; padding:12px 24px; border-radius:99px; }
-  .side img { display:block; width:auto; height:auto; max-width:90%; max-height:78vh; object-fit:contain; }
-  .ph { margin:auto; padding:80px 30px; border:2px dashed #777; border-radius:20px; color:#bbb; }
-  @media (max-width:800px) { .hero { display:flex; flex-direction:column; } .intro { clip-path:none; margin:0; padding:32px 24px; } nav { justify-content:center; gap:20px; padding:24px; } }
-  .side img { animation:float 5s ease-in-out infinite; -webkit-mask-image:linear-gradient(#000 85%,transparent); mask-image:linear-gradient(#000 85%,transparent); }
-  a:focus-visible { outline:3px solid #a5a5a5; outline-offset:4px; }
-  @media (max-width:800px) {
-    .hero { min-height:0; }
-    .intro { gap:28px; }
-    .side img { max-height:58vh; width:auto; height:auto; }
-    .icons { gap:12px; }
-    .icons a { width:48px; height:48px; }
-    h2 { margin-top:48px; }
-    nav { font-size:15px; gap:16px; }
+  :root {
+    --bg:#000;
+    --card:#161616;
+    --text:#f4f4f7;
+    --muted:#b9b9c4;
+    --accent:#fff;
   }
-  @keyframes float { 50% { transform:translateY(-16px); } }
-  @media (prefers-reduced-motion:reduce) { .side img { animation:none; } }
+
+  * { box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif;
+  }
+
+  .wrap {
+    max-width:1040px;
+    margin:auto;
+    padding:0 20px;
+  }
+
+  a { color:var(--text); }
+
+  nav a { text-decoration:none; }
+
+  h2 {
+    font-size:32px;
+    margin:72px 0 20px;
+  }
+
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap:20px;
+  }
+
+  .project-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .card {
+    background:var(--card);
+    border-radius:22px;
+    padding:26px;
+    min-width:0;
+  }
+
+  .card h3 { margin:0 0 8px; }
+
+  .tag {
+    color:#bbb;
+    font-size:14px;
+    margin:0 0 6px;
+  }
+
+  ul {
+    padding-left:20px;
+    color:var(--muted);
+  }
+
+  .chips span {
+    display:inline-block;
+    border:1px solid #555766;
+    border-radius:99px;
+    padding:2px 12px;
+    margin:0 6px 6px 0;
+    font-size:14px;
+  }
+
+  .project-preview {
+    display:block;
+    width:100%;
+    aspect-ratio:16/10;
+    object-fit:contain;
+    background:#10131b;
+    border:1px solid #333;
+    border-radius:12px;
+    margin:16px 0;
+  }
+
+  .btn {
+    display:inline-block;
+    margin:6px 6px 0 0;
+    padding:12px 24px;
+    border-radius:12px;
+    background:var(--accent);
+    color:#111;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .btn.alt {
+    background:none;
+    color:var(--text);
+    border:1px solid #888;
+  }
+
+  footer {
+    margin-top:72px;
+    padding:28px 0;
+    color:var(--muted);
+    border-top:1px solid #333;
+  }
+
+  .hero {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:100vh;
+    background:#000;
+  }
+
+  .intro {
+    background:#d8d8d8;
+    color:#0a0a0a;
+    clip-path:polygon(0 0,100% 0,84% 100%,0 100%);
+    padding:40px 12% 56px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:40px;
+    margin-right:-8%;
+    position:relative;
+    z-index:1;
+  }
+
+  .logo {
+    font-size:40px;
+    font-weight:900;
+    font-style:italic;
+    letter-spacing:-3px;
+  }
+
+  .hi {
+    font-size:30px;
+    font-weight:700;
+    margin:0;
+  }
+
+  h1 {
+    font-size:clamp(42px,6vw,84px);
+    line-height:1.02;
+    margin:14px 0;
+  }
+
+  .role {
+    font-size:21px;
+    font-weight:700;
+    color:#666;
+    margin:0;
+  }
+
+  .icons {
+    display:flex;
+    gap:20px;
+  }
+
+  .icons a {
+    width:58px;
+    height:58px;
+    display:grid;
+    place-items:center;
+    background:#d2d2d2;
+    color:#000;
+    font-size:24px;
+    font-weight:900;
+    text-decoration:none;
+    box-shadow:0 3px 8px #0004;
+  }
+
+  .side {
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    min-width:0;
+  }
+
+  nav {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    align-items:center;
+    gap:36px;
+    width:100%;
+    padding:40px 48px;
+    font-weight:700;
+  }
+
+  .pill {
+    background:#fff;
+    color:#000;
+    padding:12px 24px;
+    border-radius:99px;
+  }
+
+  .side img {
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:90%;
+    max-height:78vh;
+    object-fit:contain;
+    animation:float 5s ease-in-out infinite;
+    -webkit-mask-image:linear-gradient(#000 85%,transparent);
+    mask-image:linear-gradient(#000 85%,transparent);
+  }
+
+  a:focus-visible {
+    outline:3px solid #a5a5a5;
+    outline-offset:4px;
+  }
+
+  @keyframes float {
+    50% { transform:translateY(-16px); }
+  }
+
+  @media (max-width:800px) {
+    .hero {
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+    }
+
+    .intro {
+      clip-path:none;
+      margin:0;
+      padding:32px 24px;
+      gap:28px;
+    }
+
+    nav {
+      justify-content:center;
+      gap:16px;
+      padding:24px;
+      font-size:15px;
+    }
+
+    .side img {
+      max-height:58vh;
+      width:auto;
+      height:auto;
+    }
+
+    .icons { gap:12px; }
+
+    .icons a {
+      width:48px;
+      height:48px;
+    }
+
+    h2 { margin-top:48px; }
+  }
+
+  @media (max-width:650px) {
+    .project-grid {
+      grid-template-columns:1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .side img { animation:none; }
+  }
+
 </style>
 </head>
+
 <body>
+
 <header class="hero">
+
   <div class="intro">
+
     <strong class="logo">TH</strong>
-    <div><p class="hi">Hi, I am</p><h1>Tekani<br>Hlongwane</h1><p class="role">Full-Stack Developer / Applied AI</p></div>
-    <div class="icons"><a href="mailto:info.tekani1@gmail.com" aria-label="Email" title="Email">@</a><a href="https://github.com/tekaniknows" aria-label="GitHub" title="GitHub">GH</a><a href="https://linkedin.com/in/tekani-hlongwane-95598a31a" aria-label="LinkedIn" title="LinkedIn">in</a></div>
+
+    <div>
+      <p class="hi">Hi, I am</p>
+
+      <h1>Tekani<br>Hlongwane</h1>
+
+      <p class="role">Full-Stack Developer / Applied AI</p>
+    </div>
+
+    <div class="icons">
+
+      <a href="mailto:info.tekani1@gmail.com"
+         aria-label="Email" title="Email">@</a>
+
+      <a href="https://github.com/tekaniknows"
+         aria-label="GitHub" title="GitHub">GH</a>
+
+      <a href="https://linkedin.com/in/tekani-hlongwane-95598a31a"
+         aria-label="LinkedIn" title="LinkedIn">in</a>
+
+    </div>
+
   </div>
+
   <div class="side">
-    <nav aria-label="Main navigation"><a href="#about">About me</a><a href="#skills">Skills</a><a href="#projects">Portfolio</a><a class="pill" href="#contact">CONTACT ME</a></nav>
-    <img src="photo.webp" alt="Tekani Hlongwane presenting at the Hack4Dev hackathon" width="700" height="933" fetchpriority="high">
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Portfolio</a>
+      <a class="pill" href="#contact">CONTACT ME</a>
+    </nav>
+
+    <img src="photo.webp"
+         alt="Tekani Hlongwane presenting at the Hack4Dev hackathon"
+         width="700"
+         height="933"
+         fetchpriority="high">
+
   </div>
+
 </header>
+
 <div class="wrap">
+
   <main>
-    <h2 id="projects">Projects</h2><div class="grid"><article class="card"><p class="tag">Founder &amp; platform developer · 2026–present</p><h3>Tertiary For All (TFA)</h3><p>A deployed application-assistance platform for South African university and TVET college applicants, currently under active development.</p><ul><li>Registration, guardian authorisation, saved drafts and application tracking.</li><li>Direct EFT and PayShap checkout with manager verification.</li><li>Row-level security, role-based access and staff MFA.</li></ul><p class="chips"><span>Supabase</span><span>PostgreSQL</span><span>JavaScript</span><span>Edge Functions</span><span>Cloudflare Pages</span><span>Brevo</span></p><a class="btn" href="https://tertiaryforall.co.za">Visit the live site</a><a class="btn alt" href="https://github.com/tekaniknows/tertiary-for-all">Technical showcase</a></article>
-<article class="card"><p class="tag">Hack4Dev Data Science Hackathon · 2026</p><h3>Urban Timeprint — 3rd place</h3><p>Our team, Shap Shooters (Team 5), classified building-age groups from Landsat satellite-derived features.</p><ul><li>My contribution: compared annual-median preprocessing with the first valid observation, increasing average macro F1 from 70.62% to 71.00% in controlled team experiments.</li><li>Cross-city transfer from Madrid to Amsterdam with limited labels.</li><li>Final team ensemble: 71.29% average macro F1 in the documented comparison.</li></ul><p class="chips"><span>Python</span><span>scikit-learn</span><span>LightGBM</span><span>pandas</span><span>NumPy</span></p><a class="btn" href="https://github.com/tekaniknows/urban-timeprint">View GitHub project</a></article>
-<article class="card">
-  <p class="tag">Independent developer · 2026</p>
-  <h3>AmanziWatch</h3>
-  <p>A deployed full-stack IoT water monitoring and early-warning platform, independently developed after the MICT SETA hackathon.</p>
-  <ul>
-    <li>Monitor water-tank levels, forecast depletion using a linear baseline, and detect leaks and offline sensors.</li>
-    <li>Responsive dashboard, alert acknowledgement, manual refill recording and five sensor simulation scenarios.</li>
-    <li>React/TypeScript frontend, Python/FastAPI API and Supabase PostgreSQL/Auth; API tests with pytest.</li>
-  </ul>
-  <p>Uses simulated sensor data rather than live physical IoT hardware.</p>
-  <p class="chips"><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>Supabase</span><span>Recharts</span></p>
-  <a class="btn" href="https://amanzi-watch-topaz.vercel.app">Live demo</a><a class="btn alt" href="https://github.com/tekaniknows/AmanziWatch">View GitHub project</a>
-</article></div>
-    <h2 id="skills">Skills</h2><div class="grid"><div class="card"><h3>Languages</h3><p>Python, JavaScript, TypeScript, SQL, Java (developing)</p></div><div class="card"><h3>Web and backend</h3><p>HTML, CSS, React, Tailwind CSS, FastAPI, Supabase, PostgreSQL, REST APIs and RPCs, Edge Functions</p></div><div class="card"><h3>Data and ML</h3><p>pandas, NumPy, scikit-learn, LightGBM, Jupyter, model evaluation, Recharts</p></div><div class="card"><h3>Tools</h3><p>Git, GitHub, pytest, Cloudflare Pages, Vercel, Render</p></div></div>
+
+    <h2 id="projects">Projects</h2>
+
+    <div class="grid project-grid">
+
+      <!-- Tertiary For All -->
+
+      <article class="card">
+
+        <p class="tag">Founder &amp; platform developer · 2026–present</p>
+
+        <h3>Tertiary For All (TFA)</h3>
+
+        <p>
+          A deployed application-assistance platform for South African
+          university and TVET college applicants, currently under active development.
+        </p>
+
+        <ul>
+          <li>Registration, guardian authorisation, saved drafts and application tracking.</li>
+          <li>Direct EFT and PayShap checkout with manager verification.</li>
+          <li>Row-level security, role-based access and staff MFA.</li>
+        </ul>
+
+        <p class="chips">
+          <span>Supabase</span>
+          <span>PostgreSQL</span>
+          <span>JavaScript</span>
+          <span>Edge Functions</span>
+          <span>Cloudflare Pages</span>
+          <span>Brevo</span>
+        </p>
+
+        <a class="btn" href="https://tertiaryforall.co.za">
+          Visit the live site
+        </a>
+
+        <a class="btn alt" href="https://github.com/tekaniknows/tertiary-for-all">
+          Technical showcase
+        </a>
+
+      </article>
+
+      <!-- FraudShield -->
+
+      <article class="card">
+
+        <p class="tag">Independent developer · 2026</p>
+
+        <h3>FraudShield</h3>
+
+        <p>
+          An event-driven financial fraud detection research prototype
+          combining Java backend engineering, machine learning and
+          live transaction analytics.
+        </p>
+
+        <a href="https://github.com/tekaniknows/FraudShield"
+           aria-label="View FraudShield project and dashboard screenshots">
+
+          <img
+            class="project-preview"
+            src="https://raw.githubusercontent.com/tekaniknows/FraudShield/main/docs/dashboard.png"
+            alt="FraudShield dashboard showing transaction activity, risk distribution and fraud investigations"
+            loading="lazy"
+            decoding="async">
+        </a>
+
+        <ul>
+          <li>Spring Boot REST API and Apache Kafka event processing with duplicate prevention and dead-letter handling.</li>
+          <li>Hybrid rule-based risk assessment and Python machine learning classification.</li>
+          <li>PostgreSQL audit records, investigation workflows and live React analytics.</li>
+          <li>Automated API smoke tests and successful backend and frontend builds.</li>
+        </ul>
+
+        <p>
+          Uses synthetic financial transactions. Runs locally as a research prototype.
+        </p>
+
+        <p class="chips">
+          <span>Java 21</span>
+          <span>Spring Boot</span>
+          <span>Apache Kafka</span>
+          <span>Python</span>
+          <span>scikit-learn</span>
+          <span>PostgreSQL</span>
+          <span>React</span>
+          <span>Docker</span>
+        </p>
+
+        <a class="btn"
+           href="https://github.com/tekaniknows/FraudShield">
+          View GitHub project
+        </a>
+
+        <a class="btn alt"
+           href="https://github.com/tekaniknows/FraudShield/tree/main/docs">
+          Screenshots
+        </a>
+
+      </article>
+
+      <!-- AmanziWatch -->
+
+      <article class="card">
+
+        <p class="tag">Independent developer · 2026</p>
+
+        <h3>AmanziWatch</h3>
+
+        <p>
+          A deployed full-stack IoT water monitoring and early-warning
+          platform, independently developed after the MICT SETA hackathon.
+        </p>
+
+        <ul>
+          <li>Monitor water-tank levels, forecast depletion using a linear baseline, and detect leaks and offline sensors.</li>
+          <li>Responsive dashboard, alert acknowledgement, manual refill recording and five sensor simulation scenarios.</li>
+          <li>React/TypeScript frontend, Python/FastAPI API and Supabase PostgreSQL/Auth; API tests with pytest.</li>
+        </ul>
+
+        <p>
+          Uses simulated sensor data rather than live physical IoT hardware.
+        </p>
+
+        <p class="chips">
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Python</span>
+          <span>FastAPI</span>
+          <span>Supabase</span>
+          <span>Recharts</span>
+        </p>
+
+        <a class="btn" href="https://amanzi-watch-topaz.vercel.app">
+          Live demo
+        </a>
+
+        <a class="btn alt" href="https://github.com/tekaniknows/AmanziWatch">
+          View GitHub project
+        </a>
+
+      </article>
+
+      <!-- Urban Timeprint -->
+
+      <article class="card">
+
+        <p class="tag">Hack4Dev Data Science Hackathon · 2026</p>
+
+        <h3>Urban Timeprint — 3rd place</h3>
+
+        <p>
+          Our team, Shap Shooters (Team 5), classified building-age
+          groups from Landsat satellite-derived features.
+        </p>
+
+        <ul>
+          <li>My contribution: compared annual-median preprocessing with the first valid observation, increasing average macro F1 from 70.62% to 71.00% in controlled team experiments.</li>
+          <li>Cross-city transfer from Madrid to Amsterdam with limited labels.</li>
+          <li>Final team ensemble: 71.29% average macro F1 in the documented comparison.</li>
+        </ul>
+
+        <p class="chips">
+          <span>Python</span>
+          <span>scikit-learn</span>
+          <span>LightGBM</span>
+          <span>pandas</span>
+          <span>NumPy</span>
+        </p>
+
+        <a class="btn" href="https://github.com/tekaniknows/urban-timeprint">
+          View GitHub project
+        </a>
+
+      </article>
+
+    </div>
+
+    <!-- Technical Skills -->
+
+    <h2 id="skills">Skills</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Languages</h3>
+        <p>Java, Python, JavaScript, TypeScript, SQL</p>
+      </div>
+
+      <div class="card">
+        <h3>Frontend</h3>
+        <p>React, TypeScript, HTML, CSS, Tailwind CSS, Recharts</p>
+      </div>
+
+      <div class="card">
+        <h3>Backend</h3>
+        <p>Spring Boot, Spring Data JPA, FastAPI, REST APIs, Supabase, Edge Functions</p>
+      </div>
+
+      <div class="card">
+        <h3>Event-Driven Systems</h3>
+        <p>Apache Kafka, asynchronous event processing, idempotency, dead-letter topics</p>
+      </div>
+
+      <div class="card">
+        <h3>Databases</h3>
+        <p>PostgreSQL, Flyway, database migrations, Supabase</p>
+      </div>
+
+      <div class="card">
+        <h3>Data and Machine Learning</h3>
+        <p>pandas, NumPy, scikit-learn, LightGBM, Jupyter, model training and evaluation</p>
+      </div>
+
+      <div class="card">
+        <h3>Testing and Tools</h3>
+        <p>Git, GitHub, Maven, pytest, unittest, API testing, VS Code</p>
+      </div>
+
+      <div class="card">
+        <h3>Infrastructure and Deployment</h3>
+        <p>Docker, Docker Compose, Cloudflare Pages, Vercel, Render</p>
+      </div>
+
+    </div>
+
+    <!-- About -->
+
     <h2 id="about">About</h2>
-    <p>I’m an IT student. I founded and develop Tertiary For All, an application-assistance platform for universities and TVET colleges that is still undergoing improvements. I also enjoy machine learning: my team placed 3rd at Hack4Dev 2026 with Urban Timeprint, which estimates building-age groups from satellite imagery. I also independently developed AmanziWatch after participating in the MICT SETA National Skills Challenge Hackathon (Northern Cape, August 2026), applying full-stack development to simulated IoT water monitoring. I’m looking for graduate or junior engineering roles.</p>
-    <h2 id="contact">Contact</h2><p>Let’s talk about software engineering, applied AI, collaboration or graduate opportunities.</p><a class="btn" href="mailto:info.tekani1@gmail.com">Email me</a> <a class="btn alt" href="https://github.com/tekaniknows">GitHub</a> <a class="btn alt" href="https://linkedin.com/in/tekani-hlongwane-95598a31a">LinkedIn</a>
+
+    <p>
+      I'm an IT student passionate about
+      software engineering, artificial intelligence and developing
+      practical solutions to real-world problems.
+    </p>
+
+    <p>
+      I founded and develop Tertiary For All, an application-assistance
+      platform for South African universities and TVET colleges.
+      My independent projects include AmanziWatch, a full-stack water
+      monitoring prototype, and FraudShield, an event-driven financial
+      fraud detection research prototype built with Java, Apache Kafka,
+      Python machine learning and React.
+    </p>
+
+    <p>
+      My team placed third at Hack4Dev 2026 with Urban Timeprint,
+      a machine learning project that estimates building-age groups
+      from satellite imagery. I also participated in the MICT SETA
+      National Skills Challenge Hackathon in the Northern Cape in
+      August 2026.
+    </p>
+
+    <p>
+      I'm developing my skills in full-stack software engineering,
+      distributed systems and applied AI while preparing for graduate
+      software engineering opportunities.
+    </p>
+
+    <!-- Contact -->
+
+    <h2 id="contact">Contact</h2>
+
+    <p>
+      Let's talk about software engineering, applied AI, collaboration
+      or graduate opportunities.
+    </p>
+
+    <a class="btn" href="mailto:info.tekani1@gmail.com">Email me</a>
+
+    <a class="btn alt" href="https://github.com/tekaniknows">
+      GitHub
+    </a>
+
+    <a class="btn alt" href="https://linkedin.com/in/tekani-hlongwane-95598a31a">
+      LinkedIn
+    </a>
+
   </main>
+
   <footer>© 2026 Tekani Fortune Hlongwane</footer>
+
 </div>
+
 </body>
 </html>
